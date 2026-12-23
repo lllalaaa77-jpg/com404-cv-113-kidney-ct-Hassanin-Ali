@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>COM404 CV-113 Report — Hassanein Ali</title>
+<style>
+  @page {
+    size: A4;
+    margin: 9mm 11mm 9mm 11mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.22;
+    color: #1A202C;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2px solid #1D3557;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+  .eyebrow {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #457B9D;
+    font-weight: 700;
+    margin-bottom: 1px;
+  }
+  h1 {
+    font-size: 14.5pt;
+    color: #0F172A;
+    margin: 0 0 2px 0;
+    line-height: 1.15;
+  }
+  .meta {
+    font-size: 9pt;
+    color: #334155;
+    line-height: 1.25;
+  }
+  .meta a {
+    color: #1D4ED8;
+    text-decoration: none;
+  }
+  h2 {
+    font-size: 11.2pt;
+    color: #1D3557;
+    margin: 6px 0 2.5px 0;
+    padding-bottom: 1px;
+    border-bottom: 1px solid #CBD5E1;
+  }
+  p {
+    margin: 0 0 3.5px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 1.5px 0 3.5px 0;
+    padding-left: 16px;
+  }
+  li {
+    margin-bottom: 1.5px;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #F1F5F9;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .pipeline-wrap {
+    margin: 2px 0 3px 0;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0 4px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 3px 4px;
+    text-align: center;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+  }
+  th {
+    background: #1D3557;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  .fig-wrap {
+    text-align: center;
+    margin: 2px 0 2px 0;
+  }
+  .fig-wrap.compact {
+    margin: 3px 0 4px 0;
+  }
+  .fig-cm {
+    width: 90%;
+    max-height: 54mm;
+    object-fit: contain;
+  }
+  .fig-cm-single {
+    width: 52%;
+    max-height: 54mm;
+    object-fit: contain;
+  }
+  .fig-err {
+    width: 84%;
+    max-height: 62mm;
+    object-fit: contain;
+  }
+  .fig-placeholder {
+    border: 1px dashed #94A3B8;
+    background: #F8FAFC;
+    padding: 10px;
+    text-align: center;
+    font-size: 9.6pt;
+    color: #475569;
+    margin: 5px 0;
+  }
+  .caption {
+    font-size: 8.4pt;
+    color: #475569;
+    margin-top: 1px;
+    line-height: 1.2;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .ai-note {
+    margin-top: 5px;
+    padding: 4.5px 7px;
+    border-left: 3px solid #457B9D;
+    background: #F8FAFC;
+    font-size: 9.2pt;
+    color: #334155;
+    line-height: 1.25;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="header">
+    <div class="eyebrow">Al-Farabi University &bull; COM404 Computer Vision &bull; Individual Project Report</div>
+    <h1>Kidney CT Classification: Normal, Cyst, Tumour, Stone</h1>
+    <div class="meta">
+      <strong>Student:</strong> Hassanein Ali Dawood Salloum Al-Shammari (Morning Study) &nbsp;|&nbsp;
+      <strong>Code:</strong> CV-113<br />
+      <strong>GitHub:</strong> <a href="https://github.com/lllalaaa77-jpg/com404-cv-113-kidney-ct-Hassanin-Ali">https://github.com/lllalaaa77-jpg/com404-cv-113-kidney-ct-Hassanin-Ali</a>
+    </div>
+  </div>
+
+  <h2>1. Problem</h2>
+  <p>
+    We address four-class classification of axial abdominal CT slices into <em>Normal</em>,
+    <em>Cyst</em>, <em>Tumor</em>, and <em>Stone</em>. Because class frequencies are imbalanced
+    and adjacent CT slices can be visually near-identical, the task requires high minority-class
+    sensitivity (especially for <em>Stone</em> and <em>Tumor</em>) evaluated under a leakage-aware split
+    using Accuracy, macro-F1, and per-class confusion analysis.
+  </p>
+
+  <h2>2. Data &amp; Leakage Audit</h2>
+  <p>
+    <strong>Source:</strong> <em>CT Kidney Dataset: Normal–Cyst–Tumor–Stone</em> (Kaggle:
+    <code>nazmul0087/ct-kidney-dataset-normal-cyst-tumor-and-stone</code>), 12,446 (expected) axial CT images
+    (Normal 5,077, Cyst 3,709, Tumor 2,283, Stone 1,377 (Kaggle metadata); dominant resolution 512x512 (typical)). Explicit patient IDs are
+    absent because DICOM metadata were stripped during anonymization.
+  </p>
+  <p>
+    <strong>Splitting &amp; near-duplicate check:</strong> Pending execution of prepare_data.py to measure exact (SHA-256) and near-duplicate (64-bit dHash) slice leakage between train and test splits. Resulting split:
+    <strong>Pending execution of prepare_data.py (70% / 15% / 15%)</strong> (seed=42; every duplicate cluster is confined to one split).
+  </p>
+
+  <h2>3. Method</h2>
+  <div class="pipeline-wrap">
+    <svg viewBox="0 0 740 82" width="100%" height="52" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#457B9D"/>
+        </marker>
+      </defs>
+      <rect x="2" y="10" width="108" height="62" rx="6" fill="#F1F5F9" stroke="#1D3557" stroke-width="1.3"/>
+      <text x="56" y="33" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0F172A">1. Raw CT</text>
+      <text x="56" y="48" font-size="8.8" text-anchor="middle" fill="#334155">4 classes</text>
+      <text x="56" y="61" font-size="8.3" text-anchor="middle" fill="#475569">no patient IDs</text>
+
+      <line x1="110" y1="41" x2="128" y2="41" stroke="#457B9D" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <rect x="130" y="10" width="124" height="62" rx="6" fill="#E6F4F1" stroke="#2A9D8F" stroke-width="1.3"/>
+      <text x="192" y="33" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0F172A">2. Dedup Split</text>
+      <text x="192" y="48" font-size="8.8" text-anchor="middle" fill="#334155">SHA-256 + dHash</text>
+      <text x="192" y="61" font-size="8.3" text-anchor="middle" fill="#475569">70/15/15 grouped</text>
+
+      <line x1="254" y1="41" x2="272" y2="41" stroke="#457B9D" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <rect x="274" y="6" width="138" height="31" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+      <text x="343" y="25" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">3a. CV Baseline</text>
+
+      <rect x="274" y="45" width="138" height="31" rx="5" fill="#EFF6FF" stroke="#1D3557" stroke-width="1.3"/>
+      <text x="343" y="64" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1D3557">3b. Fine-Tuned CNN</text>
+
+      <line x1="412" y1="22" x2="432" y2="35" stroke="#457B9D" stroke-width="1.4" marker-end="url(#arr)"/>
+      <line x1="412" y1="60" x2="432" y2="47" stroke="#457B9D" stroke-width="1.4" marker-end="url(#arr)"/>
+
+      <rect x="434" y="10" width="142" height="62" rx="6" fill="#F1F5F9" stroke="#1D3557" stroke-width="1.3"/>
+      <text x="505" y="33" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0F172A">4. Train &amp; Select</text>
+      <text x="505" y="48" font-size="8.8" text-anchor="middle" fill="#334155">Class-weighted CE</text>
+      <text x="505" y="61" font-size="8.3" text-anchor="middle" fill="#475569">Best val macro-F1</text>
+
+      <line x1="576" y1="41" x2="594" y2="41" stroke="#457B9D" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <rect x="596" y="10" width="140" height="62" rx="6" fill="#FFF7ED" stroke="#E76F51" stroke-width="1.3"/>
+      <text x="666" y="33" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0F172A">5. Test Audit</text>
+      <text x="666" y="48" font-size="8.8" text-anchor="middle" fill="#334155">Acc, Macro-F1, CM</text>
+      <text x="666" y="61" font-size="8.3" text-anchor="middle" fill="#475569">+ error examples</text>
+    </svg>
+  </div>
+  <ul>
+    <li><strong>Step 1–2 (Split):</strong> Scan folders, hash slices (SHA-256 exact + 64-bit dHash), cluster via Union-Find, assign each cluster strictly to train/val/test stratified by class.</li>
+    <li><strong>Step 3a (Baseline):</strong> 231-dim handcrafted CV features (128&times;128 gray) + train-fit z-score + linear softmax, AdamW (LR=1e-2, WD=1e-4), 40 epochs. Features combine 32-bin intensity histogram, quantiles/bright-pixel ratios (stones), Sobel/Canny edges, Laplacian variance, 4&times;4 grid stats, and 4&times;4&times;8 HOG-like orientations.</li>
+    <li><strong>Step 3b (Main Method):</strong> <code>resnet18</code> (ImageNet weights), 224&times;224 RGB, AdamW (backbone LR=1e-4, head LR=5e-4, WD=1e-4), CosineAnnealingLR, bs=32, 8 epochs (1 warmup), class-weighted CE (smoothing=0.05), seed=42.</li>
+    <li><strong>Step 4 (Augmentation &amp; Selection):</strong> Train-only horizontal flip, &plusmn;10&deg; rotation, &plusmn;5% affine shift/scale, and &plusmn;10% brightness/contrast jitter (no vertical flip). Checkpoints selected strictly by validation macro-F1.</li>
+    <li><strong>Step 5 (Evaluation):</strong> Held-out test evaluation reporting Accuracy, macro-F1, per-class Precision/Recall/F1, raw + row-normalized Confusion Matrix, and high-confidence error cases.</li>
+  </ul>
+
+  <h2>4. Results (Held-Out Test Set)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Accuracy</th>
+        <th>Macro-F1</th>
+        <th>Cyst F1</th>
+        <th>Normal F1</th>
+        <th>Stone F1</th>
+        <th>Tumor F1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Baseline (CV + Linear)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><td>CNN (resnet18)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  <div class="fig-placeholder">Confusion matrix figure pending execution of <code>python src/evaluate.py</code>.</div>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <h2>5. Analysis: Successes, Failures &amp; Leakage Impact</h2>
+  <p><strong>Strengths vs. Baseline:</strong> Pending execution of training and evaluation scripts to populate verified baseline vs. CNN gains, strongest/weakest classes, and minority-class Stone recall.</p>
+  <p><strong>Error Modes (1–2 concrete examples):</strong> Two concrete misclassified test slices will be inserted automatically after running <code>python src/evaluate.py</code> and regenerating this report.</p>
+  
+  <p>
+    <strong>Data leakage impact:</strong> Without explicit patient IDs, a naive random slice split places
+    adjacent slices from the same CT scan in both train and test, allowing a CNN to memorize background
+    anatomy (ribs, scanner table, body contour) instead of renal pathology. Grouping exact and dHash
+    near-duplicates removes direct slice overlap and yields a stricter generalization estimate; however,
+    anatomically distant slices of the same patient can still differ by more than 6 dHash bits, so
+    reported 2D-slice scores likely remain an optimistic upper bound on true unseen-patient performance.
+  </p>
+
+  <h2>6. Limitations &amp; Next Steps</h2>
+  <ul>
+    <li><strong>Missing patient metadata:</strong> Because DICOM headers and patient IDs were stripped in the public JPEG release, true patient-level grouping is impossible; dHash clustering mitigates but cannot completely eliminate same-patient correlation.</li>
+    <li><strong>Lossy 2D representation &amp; no HU calibration:</strong> 8-bit JPEGs discard raw Hounsfield Unit (HU) attenuation values and 3D volumetric context critical for distinguishing subtle stones, complex cysts, and small tumors.</li>
+    <li><strong>No spatial explainability or external cohort:</strong> Single-source hospital slices may not generalize across CT vendors, slice thicknesses, or contrast phases.</li>
+    <li><strong>Next steps:</strong> (1) Validate on a DICOM dataset with explicit patient IDs and HU windowing (e.g., soft-tissue and bone windows); (2) add Grad-CAM overlays to confirm the CNN attends to renal parenchyma rather than body borders; (3) test k-fold cross-validation and focal loss / temperature scaling for calibrated clinical triage.</li>
+  </ul>
+
+  <h2>Reproducibility &amp; Code Map</h2>
+  <p>
+    Fixed seed (<code>42</code>) across Python, NumPy, and PyTorch. Full pipeline reproduces from a fresh clone via:
+    <code>data/download_data.py</code> &rarr; <code>src/prepare_data.py</code> &rarr;
+    <code>src/train.py --model baseline</code> &rarr; <code>src/train.py --model cnn</code> &rarr;
+    <code>src/evaluate.py</code> &rarr; <code>src/generate_report.py</code>.
+    Neither raw dataset files (~1.52 GB) nor checkpoints are committed to Git.
+  </p>
+
+  <div class="ai-note">
+    <strong>AI Tool Disclosure:</strong> AI coding assistance (Google Antigravity / Gemini) was used to help
+    structure the Python pipeline scripts, design the dHash leakage-audit helper, format plots, and draft
+    report/README wording. All code execution, dataset handling, experimental verification, and final
+    interpretation are reviewed and owned by the student.
+  </div>
+
+</body>
+</html>

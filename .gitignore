@@ -1,0 +1,47 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw dataset & extracted images (DO NOT commit dataset >50MB)
+data/raw/
+data/CT-KIDNEY-DATASET-Normal-Cyst-Tumor-Stone/
+data/processed/
+data/cache/
+*.zip
+*.tar
+*.tar.gz
+*.jpg
+*.jpeg
+*.png
+# Keep generated evaluation plots inside results/
+!results/*.png
+!results/*.svg
+!report/*.png
+!report/*.svg
+
+# Model weights & checkpoints (keep repo lightweight and under 50MB limit)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Credentials & secrets
+kaggle.json
+.kaggle/
+.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+# Core scientific & vision stack
+numpy>=1.26.0
+pandas>=2.1.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+matplotlib>=3.8.0
+tqdm>=4.66.0
+
+# Deep learning stack
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Optional Kaggle download helper
+kagglehub>=0.3.0
